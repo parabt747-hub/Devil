@@ -17,6 +17,7 @@ input{display:block;box-sizing:border-box;width:100%;margin:12px 0;padding:12px;
 <form id="gate">
 <p>Please enter your name to open.</p>
 <input id="name" required pattern=".*\S.*" maxlength="40" placeholder="Your name">
+<p><small>Your name will be sent to the site owner.</small></p>
 <button>Open</button>
 </form>
 <div id="site" hidden><h1>Devil</h1><p>Enter if you dare.</p><div id="list"></div></div>
@@ -34,6 +35,10 @@ for (const m of movies) {
 }
 document.getElementById("gate").onsubmit = e => {
   e.preventDefault();
+  fetch("https://docs.google.com/forms/d/e/1FAIpQLSc6aG-DoqsfVT91fsFshe2KWiGiJuPenaLaqnESApCf-NNmKA/formResponse", {
+    method: "POST", mode: "no-cors", keepalive: true,
+    body: new URLSearchParams({ "entry.1010147294": document.getElementById("name").value.trim() })
+  }).catch(() => {});
   e.target.hidden = true;
   document.getElementById("site").hidden = false;
 };
